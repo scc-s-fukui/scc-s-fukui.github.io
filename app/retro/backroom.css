@@ -212,6 +212,29 @@
     pointer-events: none;
   }
 
+  /* 棚（実績のまとまり）ごとに見出しを掛ける */
+  .crt-shelf + .crt-shelf {
+    margin-top: 2.5rem;
+  }
+
+  .crt-shelf-label {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    margin: 0.75rem 0 1.4rem;
+    padding: 0.2rem 0.8rem;
+    border: 1px solid var(--neon-cyan);
+    border-radius: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: #d8fbff;
+    text-shadow: 0 0 6px var(--neon-cyan);
+    box-shadow:
+      0 0 6px rgb(46 233 255 / 0.6),
+      inset 0 0 6px rgb(46 233 255 / 0.3);
+  }
+
   .crt {
     --crt-b1: #ddd6c2;
     --crt-b2: #c2baa3;

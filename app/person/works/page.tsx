@@ -1,7 +1,7 @@
 ﻿import type { CSSProperties } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WORKS from "@/content/works.json";
+import WORK_GROUPS from "@/content/works.json";
 
 const NAV_ITEMS = [
   { href: "/person/", label: "Home" },
@@ -15,7 +15,13 @@ const PHOSPHORS = ["green", "amber", "cyan"] as const;
 const TILTS = [-1.6, 0.8, -0.6, 1.4, -1.0, 1.9, -0.9, 0.5, -1.7]; // deg
 const SHIFTS = [0.3, -0.4, 0.5, -0.2, 0.4, -0.5, 0.2, 0.5, -0.3]; // rem
 
-// 付箋を貼る機体（WORKSの並び順で指定）
+// 色・傾き・機体番号は棚をまたいだ通し番号で決め、棚が変わっても同じ見た目が続かないようにする
+const SHELVES = WORK_GROUPS.map((group, g) => ({
+  ...group,
+  offset: WORK_GROUPS.slice(0, g).reduce((sum, prev) => sum + prev.items.length, 0),
+}));
+
+// 付箋を貼る機体（棚をまたいだ通し番号で指定）
 // 付箋は機体の上端からはみ出すため、上段の機体（z-indexが高い）に隠れないよう、
 // 列数に関係なく最上段かつ最前面になる先頭の機体に貼る
 const NOTE_INDEX = 0;
@@ -29,9 +35,11 @@ export default function PersonWorksPage() {
         <section className="mx-auto max-w-content px-6 pt-16 pb-4">
           <p className="neon-eyebrow">BACKSTAGE ／ WORKS</p>
           <div className="neon-sign">
-            <h1 className="neon-title">技術スタック別 実績</h1>
+            <h1 className="neon-title">できること・やってきたこと</h1>
           </div>
-          <p className="backroom-lead">これまでの案件で携わった技術と、その中での取り組みを技術スタック別にまとめています。</p>
+          <p className="backroom-lead">
+            これまでの案件での担当を、「作れる範囲」と「進め方・まとめ役」に分けてまとめています。各項目の上に並ぶのは、使ってきた言語やツールです。
+          </p>
           <div className="caution-tape" aria-hidden="true">
             <span>STAFF ONLY ▲ 関係者以外立入禁止</span>
           </div>
@@ -45,62 +53,89 @@ export default function PersonWorksPage() {
               <path d="M300 0 C310 60 400 30 430 80" fill="none" stroke="#050607" strokeWidth="3" />
               <path d="M470 0 C460 40 560 50 610 80" fill="none" stroke="#6b1d17" strokeWidth="2.5" />
             </svg>
-            <div className="relative z-2 grid grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-x-8">
-              {WORKS.map((work, i) => (
-                <article
-                  className="crt"
-                  data-bezel={BEZELS[(i + Math.floor(i / 3)) % BEZELS.length]}
-                  data-phosphor={PHOSPHORS[(i * 2) % PHOSPHORS.length]}
-                  style={
-                    {
-                      "--crt-tilt": `${TILTS[i % TILTS.length]}deg`,
-                      "--crt-shift": `${SHIFTS[i % SHIFTS.length]}rem`,
-                      "--crt-z": WORKS.length - i,
-                    } as CSSProperties
-                  }
-                  key={work.title}
-                >
-                  {i === NOTE_INDEX && (
-                    <span className="crt-note" aria-hidden="true">
-                      動作確認済
-                    </span>
-                  )}
-                  <div className="crt-vent" aria-hidden="true" />
-                  <div className="crt-glass">
-                    <div className="crt-content">
-                      <p className="crt-tags">
-                        {work.tags.map((tag) => (
-                          <span className="crt-tag" key={tag}>
-                            [{tag}]
-                          </span>
-                        ))}
-                      </p>
-                      <h2 className="crt-title">{work.title}</h2>
-                      {work.desc
-                        .split("\n")
-                        .filter((line) => line.trim() !== "")
-                        .map((line) => (
-                          <p className="crt-desc" key={line}>
-                            {line}
-                          </p>
-                        ))}
-                    </div>
-                  </div>
-                  <div className="crt-base" aria-hidden="true">
-                    <span>
-                      <span className="crt-led" />
-                      PWR
-                    </span>
-                    <span>CRT-{String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
+            {SHELVES.map((shelf) => (
+              <section className="crt-shelf" key={shelf.label} aria-labelledby={`shelf-${shelf.offset}`}>
+                <h2 className="crt-shelf-label" id={`shelf-${shelf.offset}`}>
+                  {shelf.label}
+                </h2>
+                <div className="relative z-2 grid grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-x-8">
+                  {shelf.items.map((work, j) => (
+                    <CrtMonitor work={work} index={shelf.offset + j} zIndex={shelf.items.length - j} key={work.title} />
+                  ))}
+                </div>
+              </section>
+            ))}
           </div>
         </section>
       </main>
 
       <Footer backHref="/" variant="backroom" />
     </div>
+  );
+}
+
+type Work = (typeof WORK_GROUPS)[number]["items"][number];
+
+// 実績1件を、積み上げたCRTモニター1台として描く
+// index は棚をまたいだ通し番号、zIndex は同じ棚の中で上段ほど手前に来るよう指定する
+function CrtMonitor({ work, index, zIndex }: { work: Work; index: number; zIndex: number }) {
+  return (
+    <article
+      className="crt"
+      data-bezel={BEZELS[(index + Math.floor(index / 3)) % BEZELS.length]}
+      data-phosphor={PHOSPHORS[(index * 2) % PHOSPHORS.length]}
+      style={
+        {
+          "--crt-tilt": `${TILTS[index % TILTS.length]}deg`,
+          "--crt-shift": `${SHIFTS[index % SHIFTS.length]}rem`,
+          "--crt-z": zIndex,
+        } as CSSProperties
+      }
+    >
+      {index === NOTE_INDEX && (
+        <span className="crt-note" aria-hidden="true">
+          動作確認済
+        </span>
+      )}
+      <div className="crt-vent" aria-hidden="true" />
+      <div className="crt-glass">
+        <div className="crt-content">
+          <p className="crt-tags">
+            {work.tags.map((tag) => (
+              <span className="crt-tag" key={tag}>
+                [{tag}]
+              </span>
+            ))}
+          </p>
+          <h3 className="crt-title">
+            {/* 見出しに添えた言い換え（全角括弧部分）は途中で折り返すと読みにくいため、ひとかたまりで改行させる */}
+            {work.title.split(/(（[^）]*）)/).map((part, k) =>
+              part.startsWith("（") ? (
+                <span className="inline-block" key={k}>
+                  {part}
+                </span>
+              ) : (
+                part
+              ),
+            )}
+          </h3>
+          {work.desc
+            .split("\n")
+            .filter((line) => line.trim() !== "")
+            .map((line) => (
+              <p className="crt-desc" key={line}>
+                {line}
+              </p>
+            ))}
+        </div>
+      </div>
+      <div className="crt-base" aria-hidden="true">
+        <span>
+          <span className="crt-led" />
+          PWR
+        </span>
+        <span>CRT-{String(index + 1).padStart(2, "0")}</span>
+      </div>
+    </article>
   );
 }
