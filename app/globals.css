@@ -43,6 +43,16 @@ html {
 body {
   background-color: var(--color-bg);
   color: var(--color-ink);
+  /* 日本語の改行位置: 文節の途中で切らず、行頭に句読点・小書き文字・長音を置かず、最終行が1〜2字だけになるのを避ける */
+  line-break: strict;
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 /* レトロRPGのウィンドウ風ピクセルアート演出（ポータル・playground専用） */
@@ -80,6 +90,14 @@ body {
 
   .hdr-logo {
     text-decoration: none;
+  }
+
+  /* ロゴの横に添える、いまいる部屋の名前（リンクではない） */
+  .hdr-room {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+    white-space: nowrap;
   }
 
   .hdr-link {

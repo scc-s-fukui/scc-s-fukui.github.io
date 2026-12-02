@@ -10,8 +10,6 @@ export const metadata: Metadata = {
   description: "技術検証や実験的な取り組み。ブラウザで遊べるエンドレス・ワルツなど。",
 };
 
-const NAV_ITEMS = [{ href: "/playground/", label: "一覧" }];
-
 // まだ遊べないステージ（準備中の実験枠）
 const LOCKED_STAGES = ["1-3", "1-4"];
 
@@ -20,7 +18,7 @@ const BUTTONS = ["#e5384f", "#ffd23f", "#3a8dff"];
 export default function PlaygroundPage() {
   return (
     <div className="theme-arcade animate-fade-in opacity-0">
-      <Header logoLabel="Playground" navItems={NAV_ITEMS} variant="arcade" />
+      <Header roomLabel="Playground" variant="arcade" />
 
       <main>
         <section className="mx-auto max-w-content px-6 pt-10">

@@ -3,21 +3,25 @@
     "label": "作れる範囲",
     "items": [
       {
+        "id": "screen",
         "tags": ["React", "TypeScript", "JavaScript", "Windows Forms", "Crystal Reports"],
         "title": "画面開発（Web・デスクトップ）",
         "desc": "在庫管理システムのWeb画面を、UI設計から実装まで一貫して担当。\nデスクトップアプリでは使用技術の選定から担当し、画面・帳票のほか、画面構築用の共通パーツを作成・管理。"
       },
       {
+        "id": "backend",
         "tags": ["C#", "VB.NET", "ASP.NET Web Forms"],
         "title": "サーバー側の開発（バックエンド）",
         "desc": "受注管理・在庫管理など基幹システムの機能開発を、要件定義〜詳細設計〜プログラミングまで一貫して担当。\n生産管理系Webシステムでは、Excelによるマスタデータの取込・出力や基幹システムへの反映機能を改修。ストアドプロシージャに依存した処理のアプリ側への移行や、ハードコード分岐を設定テーブル駆動へ置き換えるリファクタリングを設計から実施。"
       },
       {
+        "id": "database",
         "tags": ["Oracle", "SQL Server", "MySQL"],
         "title": "データベース設計・構築",
         "desc": "DB設計・改修を担当。\n保守案件ではアップデート適用前の検証環境構築も経験。\n百万件規模のテーブルを複数使用する仕組みの処理最適化も経験。"
       },
       {
+        "id": "cloud",
         "tags": ["AWS"],
         "title": "クラウド環境の構築・運用",
         "desc": "クラウド環境上で稼働するシステムの保守運用、および大規模アップデート適用前の検証環境構築を担当。"
@@ -28,20 +32,26 @@
     "label": "進め方・まとめ役",
     "items": [
       {
+        "id": "leader",
         "tags": ["SE補助", "SE", "PL"],
         "title": "プロジェクトリーダー経験",
         "desc": "基幹システム刷新プロジェクトにて、SE補助 → SE → PLとステップアップ。\nプロジェクト後半ではチームをリードし、技術選定・進捗管理を担当。\n直近では在庫管理システムのWeb画面開発をPLとして牽引。"
       },
       {
+        "id": "process",
         "tags": ["Git", "GitHub", "SVN"],
         "title": "開発プロセス改善（ソース管理）",
         "desc": "SVNによるソースコード管理からGitHubへの移行の推進・補助経験。"
       },
       {
+        "id": "ai",
         "tags": ["Claude Code", "Ollama", "Gemma 4"],
         "title": "AI活用・生成AI開発",
         "desc": "業務においてAI駆動開発の導入を主導し、Claude Codeを活用した開発効率化に取り組む。\n個人ではOllamaを用いたローカルLLM環境を構築し、Gemma 4を中心とした簡易チャットアプリの開発実績あり。",
-        "link": { "href": "/knowledges/ai-discipline-with-gates/", "label": "関連記事：AIに規律を守らせる仕組み" }
+        "links": [
+          { "href": "/knowledges/ai-discipline-with-gates/", "label": "関連記事：AIに規律を守らせる仕組み" },
+          { "href": "/knowledges/ai-subtraction-aesthetics/", "label": "関連記事：AIに引き算の美学を持たせる" }
+        ]
       }
     ]
   }

@@ -2,15 +2,10 @@
 import Footer from "@/components/Footer";
 import RadarChartTool from "@/components/RadarChartTool";
 
-const NAV_ITEMS = [
-  { href: "/playground/", label: "一覧" },
-  { href: "/playground/radar-chart/", label: "レーダーチャート" },
-];
-
 export default function RadarChartPage() {
   return (
     <div className="animate-fade-in opacity-0">
-      <Header logoLabel="Playground" logoHref="/playground/" navItems={NAV_ITEMS} />
+      <Header roomLabel="Playground" />
 
       <main>
         <section className="mx-auto max-w-content px-6 pt-18 pb-8">

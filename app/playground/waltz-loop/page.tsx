@@ -7,15 +7,10 @@ export const metadata: Metadata = {
   title: "エンドレス・ワルツ | Playground",
 };
 
-const NAV_ITEMS = [
-  { href: "/playground/", label: "一覧" },
-  { href: "/playground/waltz-loop/", label: "エンドレス・ワルツ" },
-];
-
 export default function WaltzLoopPage() {
   return (
     <div className="theme-arcade animate-fade-in opacity-0">
-      <Header logoLabel="Playground" logoHref="/playground/" navItems={NAV_ITEMS} variant="arcade" />
+      <Header roomLabel="Playground" variant="arcade" />
 
       <main>
         <section className="mx-auto max-w-content px-6 pt-10">

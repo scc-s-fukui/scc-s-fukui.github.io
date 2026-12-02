@@ -46,7 +46,7 @@ export default function Page() {
       date="2026-11-12 公開"
       toc={TOC}
       disclaimer="記載の内容は個人環境での試行前の設計に基づく個人の見解です。運用全体はまだ試していません。実地で確認したのは、補足の使用率の読み取り（2026-11-12）のみです。Routines は research preview のため、仕様や制約は変わる可能性があります。"
-      next={{ href: "/knowledges/ai-discipline-with-gates/", title: "AIに規律を守らせる仕組み" }}
+      related={[{ href: "/person/", label: "筆者について", title: "Person：経歴と保有資格" }]}
     >
       {/* ===================== 結論 ===================== */}
       <Sheet id="s0" no="結論" title="夕方に書いて、朝にマージする">

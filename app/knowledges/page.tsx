@@ -9,8 +9,6 @@ export const metadata: Metadata = {
   description: "AI駆動開発の運用で学んだことを記事にまとめています。",
 };
 
-const NAV_ITEMS = [{ href: "/knowledges/", label: "一覧" }];
-
 type Article = {
   href: string;
   tags: string[];
@@ -46,7 +44,7 @@ const TILTS = [-1.8, 1.4, -0.9, 2.0]; // deg
 export default function KnowledgesIndexPage() {
   return (
     <div className="theme-board animate-fade-in opacity-0">
-      <Header logoLabel="Knowledges" navItems={NAV_ITEMS} variant="board" />
+      <Header roomLabel="Knowledges" variant="board" />
 
       <main>
         <section className="mx-auto max-w-content px-3 pt-14 pb-4 sm:px-6">

@@ -41,6 +41,10 @@ export default function Page() {
       toc={TOC}
       disclaimer="記載の運用は個人環境での実践に基づく個人の見解であり、特定の基準・標準を示すものではありません。"
       next={{ href: "/knowledges/ai-subtraction-aesthetics/", title: "AIに引き算の美学を持たせる" }}
+      related={[
+        { href: "/person/works/#ai", label: "この記事の背景の実績", title: "Works：AI活用・生成AI開発" },
+        { href: "/person/", label: "筆者について", title: "Person：経歴と保有資格" },
+      ]}
     >
       {/* ===================== 要点 ===================== */}
       <Sheet id="s0" no="要点" title="先に結論（4つ）">

@@ -10,11 +10,6 @@ export const metadata: Metadata = {
   description: "作れる範囲と進め方・まとめ役に分けた、これまでの実績の一覧。",
 };
 
-const NAV_ITEMS = [
-  { href: "/person/", label: "Home" },
-  { href: "/person/works/", label: "Works" },
-];
-
 const BEZELS = ["beige", "gray", "black"] as const;
 const PHOSPHORS = ["green", "amber", "cyan"] as const;
 
@@ -31,7 +26,7 @@ const SHELVES = WORK_GROUPS.map((group, g) => ({
 export default function PersonWorksPage() {
   return (
     <div className="theme-backroom animate-fade-in opacity-0">
-      <Header logoLabel="S.Fukui" navItems={NAV_ITEMS} variant="backroom" />
+      <Header roomLabel="Person" variant="backroom" />
 
       <main>
         <section className="mx-auto max-w-content px-6 pt-16 pb-4">
@@ -68,10 +63,15 @@ export default function PersonWorksPage() {
               </section>
             ))}
           </div>
+          <p className="works-next">
+            <Link className="neon-exit" href="/knowledges/">
+              根拠となる記事を読む（Knowledges）▶
+            </Link>
+          </p>
         </section>
       </main>
 
-      <Footer backHref="/" variant="backroom" />
+      <Footer backHref="/person/" backLabel="Person に戻る" variant="backroom" />
     </div>
   );
 }
@@ -83,6 +83,7 @@ type Work = (typeof WORK_GROUPS)[number]["items"][number];
 function CrtMonitor({ work, index, zIndex }: { work: Work; index: number; zIndex: number }) {
   return (
     <article
+      id={work.id}
       className="crt"
       data-bezel={BEZELS[(index + Math.floor(index / 3)) % BEZELS.length]}
       data-phosphor={PHOSPHORS[(index * 2) % PHOSPHORS.length]}
@@ -124,13 +125,14 @@ function CrtMonitor({ work, index, zIndex }: { work: Work; index: number; zIndex
                 {line}
               </p>
             ))}
-          {"link" in work && work.link && (
-            <p className="crt-desc">
-              <Link className="crt-link" href={work.link.href}>
-                {work.link.label} ▶
-              </Link>
-            </p>
-          )}
+          {"links" in work &&
+            work.links?.map((link) => (
+              <p className="crt-desc" key={link.href}>
+                <Link className="crt-link" href={link.href}>
+                  {link.label} ▶
+                </Link>
+              </p>
+            ))}
         </div>
       </div>
       <div className="crt-base" aria-hidden="true">

@@ -15,7 +15,7 @@ const ROOMS = [
 export default function PortalPage() {
   return (
     <div className="theme-museum animate-fade-in opacity-0">
-      <Header logoLabel="S.Fukui" variant="museum" />
+      <Header navItems={[]} variant="museum" />
 
       <main>
         <section className="museum-hero mx-auto max-w-content px-6">

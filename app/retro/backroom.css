@@ -435,6 +435,16 @@
       inset 0 0 12px rgb(46 233 255 / 0.4);
   }
 
+  /* 実績の棚の下：次の順路（根拠となる記事）への案内 */
+  .works-next {
+    margin: 2rem 0 0;
+    text-align: center;
+  }
+
+  .works-next .neon-exit {
+    display: inline-block;
+  }
+
   /* 狭い画面：外周の余白を詰めて、本文の幅を確保する */
   @media (max-width: 39.99rem) {
     .crt-room {

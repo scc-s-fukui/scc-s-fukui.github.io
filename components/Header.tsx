@@ -13,11 +13,19 @@ export type NavItem = {
 export type RetroVariant = "plain" | "museum" | "backroom" | "board" | "arcade";
 
 type HeaderProps = {
-  logoLabel: string;
-  logoHref?: string;
+  /** いまいる部屋の名前。ロゴの横にリンクではないラベルとして添える（ポータルでは省略） */
+  roomLabel?: string;
+  /** 部屋間の移動ナビ。省略すると3つの部屋を並べ、空配列にするとナビを出さない */
   navItems?: NavItem[];
   variant?: RetroVariant;
 };
+
+// 全ページ共通の部屋間ナビ。各部屋のトップへ飛び、いまいる部屋を強調する
+const ROOM_NAV: NavItem[] = [
+  { href: "/person/", label: "Person" },
+  { href: "/knowledges/", label: "Knowledges" },
+  { href: "/playground/", label: "Playground" },
+];
 
 // 見た目（色・枠・書体）のクラスだけを世界観ごとに切り替える。レイアウト用ユーティリティは共通
 const STYLES: Record<
@@ -66,7 +74,7 @@ const STYLES: Record<
   },
 };
 
-export default function Header({ logoLabel, logoHref = "/", navItems, variant = "plain" }: HeaderProps) {
+export default function Header({ roomLabel, navItems = ROOM_NAV, variant = "plain" }: HeaderProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const s = STYLES[variant];
@@ -74,10 +82,17 @@ export default function Header({ logoLabel, logoHref = "/", navItems, variant = 
   return (
     <header className={`sticky top-0 z-10 ${s.header}`}>
       <div className="relative mx-auto flex h-16 max-w-content items-center justify-between px-6">
-        <Link href={logoHref} className={s.logo}>
-          {logoLabel}
-        </Link>
-        {navItems && navItems.length > 0 && (
+        <div className="flex min-w-0 items-baseline gap-2">
+          <Link href="/" className={s.logo}>
+            S.Fukui
+          </Link>
+          {roomLabel && (
+            <span className="hdr-room" aria-label={`いまいる部屋: ${roomLabel}`}>
+              ／ {roomLabel}
+            </span>
+          )}
+        </div>
+        {navItems.length > 0 && (
           <>
             <button
               className="hdr-burger flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 md:hidden"
@@ -90,6 +105,7 @@ export default function Header({ logoLabel, logoHref = "/", navItems, variant = 
               <span className="h-0.5 w-5.5 bg-current" />
             </button>
             <nav
+              aria-label="部屋の移動"
               className={`${isOpen ? "flex" : "hidden"} ${s.panel} absolute inset-x-0 top-16 flex-col gap-0 md:static md:flex md:flex-row md:gap-6`}
             >
               {navItems.map((item) => {

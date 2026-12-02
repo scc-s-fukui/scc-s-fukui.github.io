@@ -14,18 +14,18 @@ type ArticleLayoutProps = {
   toc: { id: string; no: string; label: string }[];
   /** 記事末尾に出す免責など */
   disclaimer: string;
-  /** 次に読む記事への誘導 */
+  /** 次に読む記事への誘導。省略すると「読み終えた」として一覧への案内を出す */
   next?: { href: string; title: string };
+  /** 記事に関連する、別の部屋の案内（背景の実績・筆者など） */
+  related?: { href: string; label: string; title: string }[];
   children: ReactNode;
 };
 
-const NAV_ITEMS = [{ href: "/knowledges/", label: "一覧" }];
-
 /** 技術共有の記事ページ共通の枠：掲示板テーマのヘッダー・コルクボード・フッターで記事を包む */
-export default function ArticleLayout({ no, title, lead, badges, date, toc, disclaimer, next, children }: ArticleLayoutProps) {
+export default function ArticleLayout({ no, title, lead, badges, date, toc, disclaimer, next, related = [], children }: ArticleLayoutProps) {
   return (
     <div className="theme-board art animate-fade-in opacity-0">
-      <Header logoLabel="Knowledges" navItems={NAV_ITEMS} variant="board" />
+      <Header roomLabel="Knowledges" variant="board" />
 
       <main>
         <article className="mx-auto max-w-content px-2 pt-8 pb-4 md:px-6 md:pt-14">
@@ -68,14 +68,40 @@ export default function ArticleLayout({ no, title, lead, badges, date, toc, disc
 
               <div className="art-end">
                 <p className="art-disclaimer">{disclaimer}</p>
-                {next && (
+                {next ? (
                   <Link className="art-next" href={next.href}>
                     <span className="pin" aria-hidden="true" />
                     <small>NEXT ▶ 次の貼り紙</small>
                     <span>{next.title}</span>
                   </Link>
+                ) : (
+                  <Link className="art-next" href="/knowledges/">
+                    <span className="pin" aria-hidden="true" />
+                    <small>読み終えました ▶ 一覧へ</small>
+                    <span>ほかの貼り紙を見る</span>
+                  </Link>
                 )}
               </div>
+
+              <nav className="art-rooms" aria-label="ほかの部屋へ">
+                <p className="art-rooms-title">ほかの展示室へ</p>
+                <ul>
+                  {related.map((r) => (
+                    <li key={r.href}>
+                      <Link href={r.href}>
+                        <small>{r.label}</small>
+                        <span>{r.title} ▶</span>
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <Link href="/playground/">
+                      <small>ひと休みに</small>
+                      <span>Playground で遊ぶ ▶</span>
+                    </Link>
+                  </li>
+                </ul>
+              </nav>
             </div>
           </div>
         </article>

@@ -10,17 +10,12 @@ export const metadata: Metadata = {
   description: "S.Fukui の経歴と保有資格。基幹システム開発を中心に、SE補助からプロジェクトリーダーまで。",
 };
 
-const NAV_ITEMS = [
-  { href: "/person/", label: "Home" },
-  { href: "/person/works/", label: "Works" },
-];
-
 const CERTIFICATES = ["基本情報技術者", "日商簿記検定2級"];
 
 export default function PersonHomePage() {
   return (
     <div className="theme-museum animate-fade-in opacity-0">
-      <Header logoLabel="S.Fukui" navItems={NAV_ITEMS} variant="museum" />
+      <Header roomLabel="Person" variant="museum" />
 
       <main>
         <section className="mx-auto max-w-content px-6 pt-16 pb-10">

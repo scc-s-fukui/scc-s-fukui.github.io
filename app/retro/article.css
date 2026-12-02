@@ -35,7 +35,11 @@
 
   .art-hero .poster-title,
   .art-hero .poster-sub,
-  .art-lead {
+  .art-lead,
+  .art-card-title,
+  .art-note-title,
+  .art-flow-sub,
+  .art-quote {
     text-wrap: balance;
   }
 
@@ -929,6 +933,61 @@
     line-height: 1.6;
   }
 
+  /* 記事末尾：ほかの展示室への案内（記事に関連する実績・筆者・遊び場） */
+  .art-rooms {
+    margin: 1.8rem auto 0;
+    max-width: 52rem;
+  }
+
+  .art-rooms-title {
+    margin: 0 0 0.6rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    color: #fbf3dc;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+  }
+
+  .art-rooms ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .art-rooms a {
+    display: block;
+    height: 100%;
+    padding: 0.7rem 0.9rem;
+    background: #fbf3dc;
+    color: var(--ink-brown);
+    text-decoration: none;
+    box-shadow: 0 3px 5px rgb(0 0 0 / 0.35);
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+  }
+
+  .art-rooms a:hover,
+  .art-rooms a:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 10px rgb(0 0 0 / 0.4);
+  }
+
+  .art-rooms small {
+    display: block;
+    font-size: 0.6875rem;
+    color: var(--red);
+  }
+
+  .art-rooms span {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
   @media (min-width: 40rem) {
     .art .board-frame {
       padding: 0.9rem;
@@ -947,7 +1006,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .art-toc a,
-    .art-next {
+    .art-next,
+    .art-rooms a {
       transition: none;
     }
   }

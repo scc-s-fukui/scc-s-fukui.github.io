@@ -42,6 +42,10 @@ export default function Page() {
       toc={TOC}
       disclaimer="記載の内容は個人環境での実践に基づく個人の見解であり、特定の基準・標準を示すものではありません。掲載している会話ログの抜粋は固有の名称を伏せたもの、Before / After は架空の値に置き換えて再構成した例です。"
       next={{ href: "/knowledges/ai-night-shift-routines/", title: "夜間・休日の自動作業" }}
+      related={[
+        { href: "/person/works/#ai", label: "この記事の背景の実績", title: "Works：AI活用・生成AI開発" },
+        { href: "/person/", label: "筆者について", title: "Person：経歴と保有資格" },
+      ]}
     >
       {/* ===================== 結論 ===================== */}
       <Sheet id="s0" no="結論" title="生まれる量を、先に絞る">
@@ -361,7 +365,7 @@ export default function Page() {
       <Sheet id="s5" no="05" title="効果">
         <Grid min="14rem">
           <Card tone="good" tag="① 残すものを定義（＋別AIの推敲）">
-            <Stat value="286→107字" label="同一内容で63%減。読み手のアクションが「判断事項を探す」→「Q1に答える」に変わった" />
+            <Stat value={"286→​107字"} label="同一内容で63%減。読み手のアクションが「判断事項を探す」→「Q1に答える」に変わった" />
             <span className="art-time">実測</span>
             <p className="art-small">定義と推敲のどちらが効いたかは、分けて測っていない。</p>
           </Card>
