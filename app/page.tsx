@@ -7,9 +7,9 @@ import { BOOK, HERO, PAD } from "@/components/pixelArt";
 
 // 展示室（各フォルダ）。ガラスケースの中に、そのフォルダを象徴するドット絵を飾る
 const ROOMS = [
-  { href: "/person/", no: "ROOM 01", title: "Person", desc: "経歴・実績紹介ページ。", art: HERO, size: 8 },
-  { href: "/knowledges/", no: "ROOM 02", title: "Knowledges", desc: "技術共有ページ。", art: BOOK, size: 8 },
-  { href: "/playground/", no: "ROOM 03", title: "Playground", desc: "技術検証・遊びページ。", art: PAD, size: 8 },
+  { href: "/person/", no: "ROOM 01", title: "Person", desc: "経歴と、担当してきた開発の紹介。", art: HERO, size: 8 },
+  { href: "/knowledges/", no: "ROOM 02", title: "Knowledges", desc: "AI駆動開発の運用ノウハウを記事に。", art: BOOK, size: 8 },
+  { href: "/playground/", no: "ROOM 03", title: "Playground", desc: "音や絵の実験。遊べるものもあります。", art: PAD, size: 8 },
 ];
 
 export default function PortalPage() {
@@ -25,7 +25,7 @@ export default function PortalPage() {
             ◆
           </div>
           <p className="museum-lead">
-            実績紹介・技術共有・技術検証をフォルダ単位で公開しています。
+            実績紹介・技術共有・技術検証を、分野ごとの展示室に分けて公開しています。
             <br className="hidden sm:block" />
             それぞれ下記から移動してください。
           </p>

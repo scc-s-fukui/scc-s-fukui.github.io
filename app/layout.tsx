@@ -20,6 +20,7 @@ const pressStart = Press_Start_2P({
 
 export const metadata: Metadata = {
   title: "S.Fukui",
+  description: "S.Fukui の実績紹介・技術共有・技術検証のページです。",
 };
 
 export default function RootLayout({

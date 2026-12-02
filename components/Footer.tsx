@@ -7,7 +7,7 @@ type FooterProps = {
   variant?: RetroVariant;
 };
 
-export default function Footer({ backHref, backLabel = "Portal に戻る", variant = "plain" }: FooterProps) {
+export default function Footer({ backHref, backLabel = "トップに戻る", variant = "plain" }: FooterProps) {
   if (variant === "plain") {
     return (
       <footer className="border-t border-line px-6 py-6 text-sm text-muted">

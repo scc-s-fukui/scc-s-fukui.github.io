@@ -1,7 +1,13 @@
 ﻿import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Knowledges | S.Fukui",
+  description: "AI駆動開発の運用で学んだことを記事にまとめています。",
+};
 
 const NAV_ITEMS = [{ href: "/knowledges/", label: "一覧" }];
 
@@ -29,7 +35,7 @@ const ARTICLES: Article[] = [
     href: "/knowledges/ai-night-shift-routines/",
     tags: ["Claude Code", "GitHub", "自動化"],
     title: "夜間・休日の自動作業",
-    desc: "夕方にIssueを書き、朝にPRをマージする ── クラウドの定期実行で寝ている間にPRまで進める。",
+    desc: "夕方にIssueを書き、朝にPRをマージする ── クラウドの定期実行でPRまで進める運用の設計案（運用前）。",
   },
 ];
 

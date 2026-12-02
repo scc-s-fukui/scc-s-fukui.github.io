@@ -1,8 +1,14 @@
-﻿import Link from "next/link";
+﻿import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PixelIcon from "@/components/PixelIcon";
 import { HERO } from "@/components/pixelArt";
+
+export const metadata: Metadata = {
+  title: "Person | S.Fukui",
+  description: "S.Fukui の経歴と保有資格。基幹システム開発を中心に、SE補助からプロジェクトリーダーまで。",
+};
 
 const NAV_ITEMS = [
   { href: "/person/", label: "Home" },
@@ -60,7 +66,7 @@ export default function PersonHomePage() {
                 2023年にエンジニアとしてキャリアを開始し、約3年間、基幹システム刷新プロジェクトを中心に要件定義から設計・開発・テスト・保守まで一貫して経験。
               </p>
               <p>
-                直近ではプロジェクトリーダーとしてWebフロントエンド開発を主導する傍ら、AI駆動開発の導入やソースコード管理のSVNからGitHubへの移行推進など、開発プロセス改善にも取り組んでいます。
+                直近ではプロジェクトリーダーとしてWebフロントエンド開発を主導する傍ら、AI駆動開発の導入やソースコード管理のSVNからGitHubへの移行の推進・補助など、開発プロセス改善にも取り組んでいます。
               </p>
               <div className="cert-row">
                 <span className="cert-label">保有資格:</span>

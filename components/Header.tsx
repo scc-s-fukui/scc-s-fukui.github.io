@@ -93,7 +93,11 @@ export default function Header({ logoLabel, logoHref = "/", navItems, variant = 
               className={`${isOpen ? "flex" : "hidden"} ${s.panel} absolute inset-x-0 top-16 flex-col gap-0 md:static md:flex md:flex-row md:gap-6`}
             >
               {navItems.map((item) => {
-                const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+                // 前方一致で現在地を判定するが、/person/ と /person/works/ のように入れ子の項目があるときは最も長く一致した1つだけを点灯する
+                const matchLength = (href: string) =>
+                  pathname === href || (href !== "/" && pathname.startsWith(href)) ? href.length : 0;
+                const longest = Math.max(...navItems.map((i) => matchLength(i.href)));
+                const isActive = longest > 0 && matchLength(item.href) === longest;
                 return (
                   <Link
                     key={item.href}

@@ -1,8 +1,14 @@
 ﻿import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LakesideDayScene from "@/components/LakesideDayScene";
+
+export const metadata: Metadata = {
+  title: "Playground | S.Fukui",
+  description: "技術検証や実験的な取り組み。ブラウザで遊べるエンドレス・ワルツなど。",
+};
 
 const NAV_ITEMS = [{ href: "/playground/", label: "一覧" }];
 
@@ -93,7 +99,7 @@ export default function PlaygroundPage() {
                 <div className="cartridge-label">
                   STAGE {stage}
                   <b>???</b>
-                  LOCKED
+                  準備中
                 </div>
               </div>
             ))}

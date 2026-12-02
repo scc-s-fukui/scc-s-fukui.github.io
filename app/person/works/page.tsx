@@ -1,7 +1,14 @@
 ﻿import type { CSSProperties } from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WORK_GROUPS from "@/content/works.json";
+
+export const metadata: Metadata = {
+  title: "Works | S.Fukui",
+  description: "作れる範囲と進め方・まとめ役に分けた、これまでの実績の一覧。",
+};
 
 const NAV_ITEMS = [
   { href: "/person/", label: "Home" },
@@ -21,11 +28,6 @@ const SHELVES = WORK_GROUPS.map((group, g) => ({
   offset: WORK_GROUPS.slice(0, g).reduce((sum, prev) => sum + prev.items.length, 0),
 }));
 
-// 付箋を貼る機体（棚をまたいだ通し番号で指定）
-// 付箋は機体の上端からはみ出すため、上段の機体（z-indexが高い）に隠れないよう、
-// 列数に関係なく最上段かつ最前面になる先頭の機体に貼る
-const NOTE_INDEX = 0;
-
 export default function PersonWorksPage() {
   return (
     <div className="theme-backroom animate-fade-in opacity-0">
@@ -38,10 +40,10 @@ export default function PersonWorksPage() {
             <h1 className="neon-title">できること・やってきたこと</h1>
           </div>
           <p className="backroom-lead">
-            これまでの案件での担当を、「作れる範囲」と「進め方・まとめ役」に分けてまとめています。各項目の上に並ぶのは、使ってきた言語やツールです。
+            これまでの案件での担当を、「作れる範囲」と「進め方・まとめ役」に分けてまとめています。各項目の上に並ぶのは、使ってきた言語・ツールや、担ってきた役割です。
           </p>
           <div className="caution-tape" aria-hidden="true">
-            <span>STAFF ONLY ▲ 関係者以外立入禁止</span>
+            <span>STAFF ONLY ▲ 裏方の仕事場です、ご自由にどうぞ</span>
           </div>
         </section>
 
@@ -92,11 +94,6 @@ function CrtMonitor({ work, index, zIndex }: { work: Work; index: number; zIndex
         } as CSSProperties
       }
     >
-      {index === NOTE_INDEX && (
-        <span className="crt-note" aria-hidden="true">
-          動作確認済
-        </span>
-      )}
       <div className="crt-vent" aria-hidden="true" />
       <div className="crt-glass">
         <div className="crt-content">
@@ -127,6 +124,13 @@ function CrtMonitor({ work, index, zIndex }: { work: Work; index: number; zIndex
                 {line}
               </p>
             ))}
+          {"link" in work && work.link && (
+            <p className="crt-desc">
+              <Link className="crt-link" href={work.link.href}>
+                {work.link.label} ▶
+              </Link>
+            </p>
+          )}
         </div>
       </div>
       <div className="crt-base" aria-hidden="true">
