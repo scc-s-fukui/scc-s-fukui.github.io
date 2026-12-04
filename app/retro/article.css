@@ -269,6 +269,13 @@
     border: 1px solid #d8c9a3;
     font-family: Consolas, "SF Mono", Menlo, monospace;
     font-size: 0.8125rem;
+    /* ハイフン区切りの識別子（needs-info 等）が途中で折れないようにする */
+    white-space: nowrap;
+  }
+
+  /* 日付・バージョンなど、途中で折れると読みにくい語句 */
+  .art-nw {
+    white-space: nowrap;
   }
 
   .art-small {
@@ -838,6 +845,10 @@
     border: 1px solid #b9a77f;
     text-align: left;
     vertical-align: top;
+  }
+
+  .art-table-wrap td {
+    text-wrap: balance;
   }
 
   .art-table-wrap th {

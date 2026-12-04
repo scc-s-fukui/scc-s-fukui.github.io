@@ -22,7 +22,7 @@ export function Sheet({ id, no, title, children }: { id: string; no: string; tit
 }
 
 /** 付箋。key=要点 / good=良い例 / warn=注意 / bad=失敗 */
-export function Note({ tone = "key", title, children }: { tone?: Tone; title?: string; children: ReactNode }) {
+export function Note({ tone = "key", title, children }: { tone?: Tone; title?: ReactNode; children: ReactNode }) {
   return (
     <div className="art-note" data-tone={tone}>
       <span className="art-note-label" aria-hidden="true">

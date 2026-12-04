@@ -50,7 +50,7 @@ export default function Page() {
     >
       {/* ===================== 結論 ===================== */}
       <Sheet id="s0" no="結論" title="夕方に書いて、朝にマージする">
-        <p>夕方にIssueへ要件を書き、「着手してよい」ことを示すラベル（例：<code>triage:ready</code> と <code>status:todo</code>）を付けておきます。夜間はクラウドのルーティン（Claude Code Routines）が修正からPR作成まで進め、翌朝に人がPRを確認してマージします。<b>クラウドで動くので、PCの電源は不要</b>です。</p>
+        <p>夕方にIssueへ要件を書き、「着手してよい」ことを示すラベル（例：<code>triage:ready</code> と <code>status:todo</code>）を付けておきます。夜間はクラウドのルーティン<span className="art-nw">（Claude Code Routines）</span>が修正からPR作成まで進め、翌朝に人がPRを確認してマージします。<b>クラウドで動くので、PCの電源は不要</b>です。</p>
 
         <Flow
           steps={[
@@ -128,7 +128,7 @@ export default function Page() {
 
       {/* ===================== 3 ===================== */}
       <Sheet id="s3" no="03" title="前提となる環境設定">
-        <p>ルーティンは手元のPCではなく、<b>クラウド（Claude Code on the web と同じ実行環境）</b>で動きます。手元のPCの設定は使われないので、クラウド側に次の2つを先に用意します。</p>
+        <p>ルーティンは手元のPCではなく、<b>クラウド<span className="art-nw">（Claude Code</span> on the web と同じ実行環境）</b>で動きます。手元のPCの設定は使われないので、クラウド側に次の2つを先に用意します。</p>
         <Grid min="16rem">
           <Card tone="key" tag="① GitHub 連携（コネクタ）" title="claude.ai と GitHub をつなぐ">
             <p>claude.ai で GitHub アカウントを連携し、Claude の GitHub App を対象リポジトリにインストールする。</p>
@@ -213,7 +213,7 @@ export default function Page() {
         <p>命名・画面の配置・実装方式など、後から直せる判断は推奨案を採用して続けさせます。依頼文にはこう書きます。</p>
         <Quote>判断が必要な点は推奨案を採用して進め、PR本文の「判断したこと」に選んだ案と他の選択肢を書く</Quote>
 
-        <Note tone="bad" title="例外：推奨案があっても進めず、要件不足のラベル（例：needs-info）に差し戻させるもの">
+        <Note tone="bad" title={<>例外：推奨案があっても進めず、要件不足のラベル（例：<span className="art-nw">needs-info</span>）に差し戻させるもの</>}>
           <ul className="art-chips">
             {["依存パッケージの追加", "認証や権限", "認証情報の扱い", "外部への送信", "CI設定", "データの削除"].map((c) => (
               <li key={c}>{c}</li>
@@ -246,7 +246,7 @@ export default function Page() {
 
       {/* ===================== 6 ===================== */}
       <Sheet id="s6" no="06" title="ルーティン作成の依頼文（サンプル）">
-        <p>ルーティンのプロンプトは自分で書かず、<b>対象リポジトリを開いたClaude Codeのセッションで依頼</b>します。依頼では方針だけを伝え、排他や放置されたIssueの回収などの細かい手順は、Claudeがルーティンのプロンプトに書き起こします。</p>
+        <p>ルーティンのプロンプトは自分で書かず、<b>対象リポジトリを開いた<span className="art-nw">Claude Code</span>のセッションで依頼</b>します。依頼では方針だけを伝え、排他や放置されたIssueの回収などの細かい手順は、Claudeがルーティンのプロンプトに書き起こします。</p>
 
         <CopyCode label="SEND TO CLAUDE CODE">{PROMPT}</CopyCode>
         <p className="art-small">ラベル名は、自分のリポジトリで使う名前に置き換えて送ります。名前と意味の対応はClaudeがルーティンのプロンプトに書き込むので、ルーティン側はその対応どおりに状態を読み書きします。</p>
@@ -282,7 +282,7 @@ export default function Page() {
             <p>統合ブランチからmainへ入れた場合、Issueが自動でクローズされないことがある（手で閉じる）。GitHubを使えないリポジトリでは使えない。</p>
           </Card>
         </Grid>
-        <p className="art-small">Routinesは research preview です。実行間隔の下限などの制約は2026-10-16時点の公式ドキュメントに基づき、変わる可能性があります。</p>
+        <p className="art-small">Routinesは research preview です。実行間隔の下限などの制約は<span className="art-nw">2026-10-16</span>時点の公式ドキュメントに基づき、変わる可能性があります。</p>
       </Sheet>
 
       {/* ===================== 補足 ===================== */}
@@ -290,10 +290,10 @@ export default function Page() {
         <Card tone="key" tag="Q">
           <p>5時間制限や週次制限に引っ掛からないよう、使用量80%などで途中停止できますか？</p>
         </Card>
-        <p><b>実行中のルーティンが自分の使用率を読む方法は、公式ドキュメントでは見当たりません。</b>ただし、実地に試したところ、公式ドキュメントに記載のない内部の出力ではありますが、手動で起動したクラウドのセッションと、ルーティンから起動したセッションの両方で使用率を読み取れました（2026-11-12、Claude Code 2.1.322 で確認）。</p>
+        <p><b>実行中のルーティンが自分の使用率を読む方法は、公式ドキュメントでは見当たりません。</b>ただし、実地に試したところ、公式ドキュメントに記載のない内部の出力ではありますが、手動で起動したクラウドのセッションと、ルーティンから起動したセッションの両方で使用率を読み取れました（<span className="art-nw">2026-11-12</span>、<span className="art-nw">Claude Code 2.1.322</span> で確認）。</p>
 
         <h3>使用率の読み取り方（検証結果）</h3>
-        <p>Claude Code の CLI を非対話モードで呼び、出力形式を <code>stream-json</code> にすると、出力に <code>rate_limit_event</code> というイベントが含まれます。ここに5時間枠と週次枠それぞれの使用率とリセット時刻が入っています。</p>
+        <p><span className="art-nw">Claude Code</span> の CLI を非対話モードで呼び、出力形式を <code>stream-json</code> にすると、出力に <code>rate_limit_event</code> というイベントが含まれます。ここに5時間枠と週次枠それぞれの使用率とリセット時刻が入っています。</p>
         <Code>{USAGE_CMD}</Code>
         <p className="art-small">出力例（抜粋）</p>
         <Code>{USAGE_SAMPLE}</Code>

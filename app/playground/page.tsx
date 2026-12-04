@@ -73,7 +73,7 @@ export default function PlaygroundPage() {
 
           <div className="rpg-window mx-auto max-w-copy">
             <span className="rpg-name">S.FUKUI</span>
-            <p>技術検証や実験的な取り組みを置いていきます。ステージ1-2は、遊べます。</p>
+            <p>技術検証や実験的な取り組みを置いていきます。<span className="whitespace-nowrap">ステージ1-2</span>は、遊べます。</p>
             <p>お城をクリック（タップ）すると……？</p>
             <span className="rpg-cursor blink" aria-hidden="true">
               ▼
