@@ -131,6 +131,17 @@ h3 {
     font-size: 0.8125rem;
   }
 
+  /* フッターの「お問い合わせ」。著作権表示の文字色を引き継ぎ、下線でリンクと分かるようにする */
+  .ftr-contact {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .ftr-contact:hover {
+    text-decoration-thickness: 2px;
+  }
+
   .blink {
     animation: blink 1.1s steps(1) infinite;
   }

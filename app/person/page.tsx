@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PixelIcon from "@/components/PixelIcon";
 import { HERO } from "@/components/pixelArt";
+import site from "@/content/site.json";
 
 export const metadata: Metadata = {
   title: "Person | S.Fukui",
@@ -74,6 +75,30 @@ export default function PersonHomePage() {
             </div>
           </div>
         </section>
+
+        {site.contactFormUrl && (
+          <section className="mx-auto max-w-content px-6 py-10">
+            <h2 className="museum-heading">― Contact ―</h2>
+            <div className="about-caption">
+              <p>
+                お仕事のご相談や、このサイトへのご意見はこちらからどうぞ。
+                Microsoft Forms の入力ページが別のタブで開きます。
+              </p>
+              <p>
+                お名前・メールアドレス・お問い合わせ内容は、ご返信と対応のためにのみ使用します。
+              </p>
+              <a
+                href={site.contactFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="route-sign"
+              >
+                <span className="route-sign-tag">受付</span>
+                お問い合わせフォームを開く ▶
+              </a>
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer backHref="/" variant="museum" />

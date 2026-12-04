@@ -1,5 +1,24 @@
 ﻿import Link from "next/link";
 import type { RetroVariant } from "./Header";
+import site from "@/content/site.json";
+
+/** お問い合わせフォームへのリンク。URLが未設定の間は何も出さない（リンク切れを公開しないため） */
+function ContactLink() {
+  if (!site.contactFormUrl) return null;
+  return (
+    <>
+      <span aria-hidden="true"> ／ </span>
+      <a
+        href={site.contactFormUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="ftr-contact"
+      >
+        お問い合わせ
+      </a>
+    </>
+  );
+}
 
 type FooterProps = {
   backHref?: string;
@@ -12,7 +31,10 @@ export default function Footer({ backHref, backLabel = "トップに戻る", var
     return (
       <footer className="border-t border-line px-6 py-6 text-sm text-muted">
         <div className="mx-auto max-w-content px-6">
-          <p>&copy; 2026 S.Fukui. All rights reserved.</p>
+          <p>
+            &copy; 2026 S.Fukui. All rights reserved.
+            <ContactLink />
+          </p>
           {backHref && (
             <p className="mt-2">
               <Link href={backHref} className="text-muted no-underline hover:text-accent">
@@ -58,7 +80,10 @@ export default function Footer({ backHref, backLabel = "トップに戻る", var
             <span className="continue-link">▶ {backLabel}</span>
           </Link>
         )}
-        <p className="ftr-copy">&copy; 2026 S.Fukui. All rights reserved.</p>
+        <p className="ftr-copy">
+          &copy; 2026 S.Fukui. All rights reserved.
+          <ContactLink />
+        </p>
       </div>
     </footer>
   );
